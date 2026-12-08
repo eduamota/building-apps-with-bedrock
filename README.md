@@ -25,16 +25,34 @@ building-apps-with-bedrock/
 │   ├── async_pipeline_setup.ipynb
 │   └── setup_infrastructure.py
 │
+├── 1c Research Agent/                  # Research agent with Bedrock & summaries
+│   ├── research_agent_demo.ipynb
+│   ├── research_org.py
+│   ├── setup_research_agent.py
+│   └── README.md
+│
+├── 1d Multi-Agent Orchestrator/        # End-to-end multi-agent orchestrator + UI
+│   ├── 01_setup_subagents.py ... 08_setup_apikey.py
+│   ├── site/                           # Web frontend
+│   ├── diagrams/                       # Architecture diagrams
+│   └── README.md
+│
 ├── 2 RAG_in_AWS/                       # Section header
 │
 ├── 2a Bedrock RAG/                     # RAG implementations & patterns
-│   ├── Demo1-Basic-RAG/                # Fully managed RAG with Aurora
-│   ├── Demo2-S3-Vectors/               # Cost-effective S3 native vectors
-│   ├── Demo3-Hybrid-Search/            # Vector + keyword search fusion
-│   ├── Demo4-Reranking-Pipeline/       # Two-stage retrieval with re-ranking
-│   ├── Demo5-Multi-Collection/         # Enterprise multi-collection RAG
+│   ├── Demo-Basic-RAG/                 # Fully managed RAG with Aurora
+│   ├── Demo-S3-Vectors/                # Cost-effective S3 native vectors
+│   ├── Demo-Hybrid-Search/             # Vector + keyword search fusion
+│   ├── Demo-Reranking-Pipeline/        # Two-stage retrieval with re-ranking
+│   ├── Demo-Multi-Collection/          # Enterprise multi-collection RAG
 │   ├── Demo-Chunking-Strategies/       # Document chunking optimization
 │   ├── Demo-RAGAS-Evaluation/          # RAG evaluation metrics
+│   ├── Demo-Agentic-Patterns/          # CRAG & Self-RAG agentic retrieval
+│   ├── Demo-Bedrock-Flows/             # Visual Bedrock Flows RAG pipelines
+│   ├── Demo-Multi-Agent-RAG/           # Multi-agent RAG orchestration
+│   ├── Demo-Prompt-Management/         # Versioned Bedrock Prompt Management
+│   ├── Demo-Red-Teaming/               # Adversarial RAG security testing
+│   ├── Demo-Text-to-SQL/               # Structured Text-to-SQL over databases
 │   ├── embedding_comparison_demo.ipynb # Embedding model comparison
 │   └── vector_database_cost_comparison.ipynb
 │
@@ -44,6 +62,25 @@ building-apps-with-bedrock/
 │   ├── streamlit_app.py                # Chat UI
 │   ├── app.py                          # CDK app entry point
 │   └── README.md                       # Deployment guide
+│
+├── 2c Sample Architectures/            # Reference architecture diagrams
+│   ├── async-pipeline-architecture.png
+│   └── f1-pit-wall-architecture.png
+│
+├── 2d AWS Context/                     # AWS Context (Context Graph, MCP & Benchmark)
+│   ├── 0_create_aws_context.py         # End-to-end bootstrap (S3, Glue, IAM, StartTask)
+│   ├── 1_boto3_context_primitives.py   # Search, Traverse, and AgenticRetrieve SDK demo
+│   ├── 2_strands_mcp_agent.py          # Strands Agent + AWS Context MCP server (SigV4)
+│   ├── 3_agentcore_runtime_agent.py    # Bedrock AgentCore Runtime entrypoint
+│   ├── 4_evaluate_performance.py       # Live AWS Context vs. Postgres pgvector benchmark
+│   ├── aws_context_class_showcase.ipynb # Interactive classroom showcase notebook
+│   ├── ONE_PAGER_AWS_CONTEXT_VS_POSTGRES_RAG.md # Executive comparison one-pager
+│   ├── docker-compose.yml              # Local pgvector/pgvector:pg16 RAG baseline
+│   ├── seed_postgres_rag.py            # Postgres pgvector + sample tables seeder
+│   ├── eval_dataset.json               # Shared golden dataset & 12 evaluation queries
+│   ├── sigv4_auth.py                   # Reusable httpx SigV4 signer (context-mcp)
+│   ├── iam_policy_example.json         # Least-privilege IAM policy (aws:ViaAWSMCPService)
+│   └── README.md                       # Setup & usage guide
 │
 ├── 3 Agents_in_AWS/                    # Section header
 │
@@ -65,6 +102,13 @@ building-apps-with-bedrock/
 │   ├── 4-demo-graph_architecture.ipynb
 │   ├── 5-error_handling_session_exercise.ipynb
 │   ├── 6-agentcore_memory_demo.ipynb
+│   ├── 7-agentcore_policy.ipynb
+│   ├── 8-agentcore_gateway.ipynb
+│   ├── 9-swarm_pattern.ipynb
+│   ├── 10-agentcore_evaluations.ipynb
+│   ├── 11-agentcore_observability.ipynb
+│   ├── 12-agentcore_harness.ipynb
+│   ├── calculatorAgent/                # Deployable AgentCore project
 │   └── exerciseA/                      # Practice exercises
 │
 ├── 3c Application/                     # Heavy Machinery Assistant (Full Stack)
@@ -84,6 +128,13 @@ building-apps-with-bedrock/
 │   ├── agent_handler.py                # Lambda handler with Strands
 │   ├── deploy.sh                       # Automated deployment script
 │   ├── requirements.txt
+│   └── README.md                       # Deployment guide
+│
+├── 4-f1-pit-wall/                      # F1 Pit Wall capstone (CDK + Agent + KB + UI)
+│   ├── agent/                          # Bedrock / Strands race strategy agent
+│   ├── cdk/                            # AWS CDK infrastructure
+│   ├── knowledge-base/                 # Telemetry & regulation knowledge base
+│   ├── frontend/                       # Interactive web frontend
 │   └── README.md                       # Deployment guide
 │
 ├── Sample_UI_for/                      # Interactive demo interface
@@ -164,29 +215,33 @@ Progress through agent complexity:
 - `4-demo-graph_architecture.ipynb` - Graph-based workflows
 - `5-error_handling_session_exercise.ipynb` - Error handling
 - `6-agentcore_memory_demo.ipynb` - Memory configuration
+- `7-agentcore_policy.ipynb` - Cedar/IAM policy enforcement
+- `8-agentcore_gateway.ipynb` - Managed tool & MCP gateway
+- `9-swarm_pattern.ipynb` - Multi-agent swarm collaboration
+- `10-agentcore_evaluations.ipynb` - Automated agent evaluations
+- `11-agentcore_observability.ipynb` - Tracing & observability
+- `12-agentcore_harness.ipynb` - End-to-end test harness
 
-#### 4️⃣ **RAG Implementations** (`2a Bedrock RAG/`)
-Comprehensive RAG patterns from basic to advanced:
+#### 4️⃣ **RAG & Enterprise Context** (`2a Bedrock RAG/` + `2d AWS Context/`)
+Comprehensive retrieval patterns from vector RAG to curated enterprise context graphs:
 
-**Foundation RAG:**
-- Basic RAG with Bedrock Knowledge Bases
-- S3 Vectors for 90% cost reduction
-- Embedding model comparison and selection
+**Foundation & Advanced RAG (`2a Bedrock RAG/`):**
+- Basic RAG with Bedrock Knowledge Bases & S3 Vectors (90% cost reduction)
+- Hybrid search, two-stage re-ranking, multi-collection routing, and chunking strategies
+- Agentic RAG (`Demo-Agentic-Patterns/`, `Demo-Multi-Agent-RAG/`), Text-to-SQL (`Demo-Text-to-SQL/`), Bedrock Flows (`Demo-Bedrock-Flows/`), Prompt Management, Red Teaming, and RAGAS Evaluation
+- Embedding & vector database cost comparison notebooks
 
-**Advanced Patterns:**
-- Hybrid search (vector + keyword fusion with OpenSearch)
-- Re-ranking pipeline for improved accuracy
-- Multi-collection enterprise RAG
-- Document chunking strategies
-- RAG evaluation with RAGAS metrics
+**AWS Context (`2d AWS Context/`):**
+- End-to-end provisioning CLI (`0_create_aws_context.py`) creating S3 bucket, uploading sample data, registering Glue tables, and ingesting a curated Data Dictionary via `StartTask`
+- Direct `boto3.client("context")` primitives (`SearchAgentContext`, `TraverseAgentContext`, `AgenticRetrieve`)
+- Strands Agent connected to the AWS-managed Context MCP server (`https://context-mcp.<region>.api.aws/mcp`) with SigV4 (`context-mcp`) and Bedrock AgentCore Runtime entrypoint
+- Live performance benchmark & classroom Jupyter notebook (`aws_context_class_showcase.ipynb`) comparing **AWS Context** vs. local Docker **PostgreSQL (`pgvector`) RAG**, plus an executive one-pager (`ONE_PAGER_AWS_CONTEXT_VS_POSTGRES_RAG.md`)
 
-**Additional Notebooks:**
-- `vector_database_cost_comparison.ipynb` - Compare vector DB costs
-- `Demo3-Hybrid-Search/opensearch_hybrid_search_guide.md` - OpenSearch guide
-- `Demo4-Reranking-Pipeline/demo4_reranking_pipeline.ipynb` - Reranking with Bedrock
-- `Demo4-Reranking-Pipeline/demo4_s3_vectors_reranking.ipynb` - Reranking with S3 Vectors
+#### 5️⃣ **Production & Capstone Applications**
 
-#### 5️⃣ **Production Applications**
+**`1c Research Agent/` & `1d Multi-Agent Orchestrator/`** - Multi-agent research & orchestration apps with API Gateway, Gateway tools, and web UI.
+
+**`4-f1-pit-wall/`** - Full-stack Formula 1 Pit Wall race-strategy assistant (CDK + Agent + Knowledge Base + Web Frontend).
 
 **`2b S3VectorsApp/`** - Complete serverless RAG application:
 - API Gateway with authentication
@@ -304,6 +359,20 @@ arn:aws:lambda:us-east-1:856699698935:layer:strands-agents-py3_12-x86_64:1
 
 📄 See [`3d Lambda/README.md`](3d%20Lambda/README.md) for details
 
+### AWS Context
+
+**What:** Managed enterprise context-graph service giving AI agents a shared, IAM-governed understanding of business definitions, metrics, schemas, and policies  
+**Why:** Zero-copy integration across Glue Data Catalog, S3, Redshift, RDS, Bedrock Knowledge Bases, and SaaS sources with ChangeSet curation, graph traversal, and auditable citations  
+**When:** Multi-agent enterprise analytics, schema lineage, and cross-system reasoning where flat vector RAG alone struggles
+
+**Key Features:**
+- **AWS-Managed MCP Server:** `https://context-mcp.<region>.api.aws/mcp` (Streamable HTTP + SigV4 `context-mcp`)
+- **SDK Primitives (`boto3.client("context")`):** `SearchAgentContext`, `TraverseAgentContext`, `AgenticRetrieve`, `StartTask` (`IMPORT_DATA_DICTIONARY`), `CreateChangeSet`
+- **Built-in & Custom Ontologies:** AWS-managed Data ontology (`arn:aws:context:<region>::ontology/data`) for structured catalogs; custom OWL/Turtle ontologies for Bedrock Knowledge Bases
+- **Security:** Identity-aware IAM/SigV4 access + `aws:ViaAWSMCPService` condition key
+
+📄 See [`2d AWS Context/README.md`](2d%20AWS%20Context/README.md) and [`2d AWS Context/ONE_PAGER_AWS_CONTEXT_VS_POSTGRES_RAG.md`](2d%20AWS%20Context/ONE_PAGER_AWS_CONTEXT_VS_POSTGRES_RAG.md) for details
+
 ## 🎯 Use Case Guides
 
 ### Building a Secure RAG Agent
@@ -369,19 +438,32 @@ arn:aws:lambda:us-east-1:856699698935:layer:strands-agents-py3_12-x86_64:1
 
 **Result:** Production-ready RAG application with API Gateway, Lambda, and chat UI
 
+### Grounding Agents with AWS Context
+
+**Goal:** Build and benchmark an enterprise Context Graph over S3/Glue with Strands MCP and AgentCore
+
+**Steps:**
+1. Navigate to `2d AWS Context/` and install latest `boto3` / `botocore`
+2. Bootstrap S3, Glue tables, IAM role, Connection, and Agent Context: `python 0_create_aws_context.py bootstrap --region us-east-1 --name enterprise-demo-context`
+3. Ingest the curated Data Dictionary: `python 0_create_aws_context.py ingest --region us-east-1 --context-id <ac-id>`
+4. Query via Strands + AWS Context MCP server: `python 2_strands_mcp_agent.py`
+5. Compare live AWS Context vs. local Docker Postgres `pgvector` in `aws_context_class_showcase.ipynb` or `4_evaluate_performance.py`
+
+**Result:** Live AWS Context graph with typed metrics, concepts, verified SQL, and side-by-side RAG benchmark
+
 ### Advanced RAG Patterns
 
 **Goal:** Master comprehensive RAG implementations and optimizations
 
 **Steps:**
-1. **Foundation**: `2a Bedrock RAG/Demo1-Basic-RAG/` - Fully managed Bedrock KB
-2. **Cost Optimization**: `2a Bedrock RAG/Demo2-S3-Vectors/` - 90% cost reduction
-3. **Search Enhancement**: `2a Bedrock RAG/Demo3-Hybrid-Search/` - Vector + keyword fusion
-4. **Quality Improvement**: `2a Bedrock RAG/Demo4-Reranking-Pipeline/` - Two-stage retrieval
-5. **Enterprise Scale**: `2a Bedrock RAG/Demo5-Multi-Collection/` - Multi-index routing
-6. **Optimization**: `2a Bedrock RAG/Demo-Chunking-Strategies/` - Document processing
-7. **Evaluation**: `2a Bedrock RAG/Demo-RAGAS-Evaluation/` - Quality metrics
-8. **Model Selection**: `2a Bedrock RAG/embedding_comparison_demo.ipynb` - Embedding comparison
+1. **Foundation**: `2a Bedrock RAG/Demo-Basic-RAG/` - Fully managed Bedrock KB
+2. **Cost Optimization**: `2a Bedrock RAG/Demo-S3-Vectors/` - 90% cost reduction
+3. **Search Enhancement**: `2a Bedrock RAG/Demo-Hybrid-Search/` - Vector + keyword fusion
+4. **Quality Improvement**: `2a Bedrock RAG/Demo-Reranking-Pipeline/` - Two-stage retrieval
+5. **Enterprise Scale**: `2a Bedrock RAG/Demo-Multi-Collection/` - Multi-index routing
+6. **Agentic & Multi-Agent RAG**: `2a Bedrock RAG/Demo-Agentic-Patterns/`, `Demo-Multi-Agent-RAG/`, `Demo-Text-to-SQL/`
+7. **Optimization & Governance**: `2a Bedrock RAG/Demo-Chunking-Strategies/`, `Demo-Prompt-Management/`, `Demo-Red-Teaming/`
+8. **Evaluation & Model Selection**: `2a Bedrock RAG/Demo-RAGAS-Evaluation/` & `embedding_comparison_demo.ipynb`
 
 **Result:** Complete RAG expertise from basic to production-grade implementations
 
@@ -729,7 +811,9 @@ By completing this repository, you will:
 ✅ Deploy full-stack applications with Terraform and CDK  
 ✅ Integrate Aurora Serverless with pgvector for RAG  
 ✅ Evaluate RAG quality with RAGAS metrics  
-✅ Apply advanced RAG patterns (hybrid search, re-ranking, multi-collection)
+✅ Apply advanced RAG patterns (hybrid search, re-ranking, multi-collection, CRAG/Self-RAG, Text-to-SQL)  
+✅ Build and benchmark governed enterprise Context Graphs with **AWS Context** and MCP  
+✅ Deliver full-stack capstone apps (`1d Multi-Agent Orchestrator/`, `3c Application/`, `4-f1-pit-wall/`)
 
 ---
 
