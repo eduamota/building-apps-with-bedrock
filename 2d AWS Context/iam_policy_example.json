@@ -1,0 +1,44 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AWSContextReadAndRetrieveViaMCP",
+      "Effect": "Allow",
+      "Action": [
+        "context:ListAgentContexts",
+        "context:GetAgentContext",
+        "context:SearchAgentContext",
+        "context:TraverseAgentContext",
+        "context:AgenticRetrieve",
+        "context:ExecuteSql"
+      ],
+      "Resource": "arn:aws:context:us-east-1:123456789012:agent-context/ac-xxxxxxxxxxxxxxxx",
+      "Condition": {
+        "Bool": {
+          "aws:ViaAWSMCPService": "true"
+        }
+      }
+    },
+    {
+      "Sid": "AWSContextDirectSDKAccess",
+      "Effect": "Allow",
+      "Action": [
+        "context:ListAgentContexts",
+        "context:GetAgentContext",
+        "context:SearchAgentContext",
+        "context:TraverseAgentContext",
+        "context:AgenticRetrieve"
+      ],
+      "Resource": "arn:aws:context:us-east-1:123456789012:agent-context/ac-xxxxxxxxxxxxxxxx"
+    },
+    {
+      "Sid": "BedrockModelInvokeForStrands",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

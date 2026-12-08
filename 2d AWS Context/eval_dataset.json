@@ -1,0 +1,182 @@
+{
+  "documents": [
+    {
+      "doc_id": "policy:refund_policy",
+      "title": "Enterprise Refund Policy (2026 Authoritative)",
+      "doc_type": "policy",
+      "status": "authoritative",
+      "content": "Enterprise customers may request a full refund within 30 calendar days of invoice date for annual contracts. Partial refunds after 30 days require VP of Finance approval. All approved refunds are recorded in the orders.refund_usd column and subtracted when computing Net Revenue."
+    },
+    {
+      "doc_id": "policy:support_sla",
+      "title": "Enterprise Support SLA Policy",
+      "doc_type": "policy",
+      "status": "authoritative",
+      "content": "Enterprise tier customers receive a 15-minute response SLA for Severity-1 production outages, 2-hour response for Severity-2, and 24x7 dedicated Slack channel escalation. Growth tier customers receive a 4-hour SLA for Severity-1 issues during business hours."
+    },
+    {
+      "doc_id": "policy:data_retention",
+      "title": "Customer Data Retention Policy",
+      "doc_type": "policy",
+      "status": "authoritative",
+      "content": "Transactional order records are retained for 7 years to satisfy financial audit requirements. Deleted customer PII is purged within 30 days of a verified GDPR or CCPA deletion request, while anonymized order aggregates remain in the warehouse."
+    },
+    {
+      "doc_id": "policy:onboarding_checklist",
+      "title": "Enterprise Onboarding Checklist",
+      "doc_type": "runbook",
+      "status": "authoritative",
+      "content": "New enterprise accounts must complete SSO SAML configuration, AWS PrivateLink peering, IAM role scoping, and a kickoff architecture review within the first 14 days of contract signature."
+    },
+    {
+      "doc_id": "metric:net_revenue_v2",
+      "title": "Net Revenue Definition (2026 Finance Standard)",
+      "doc_type": "metric_definition",
+      "status": "authoritative",
+      "content": "AUTHORITATIVE 2026 DEFINITION: Net Revenue is calculated from the orders table as SUM(gross_amount_usd - discount_usd - refund_usd) where orders.status = 'completed'. Cancelled and pending orders are excluded. Joins to customers via orders.customer_id = customers.customer_id."
+    },
+    {
+      "doc_id": "metric:net_revenue_legacy",
+      "title": "Legacy Revenue Reporting Guide (2023 Deprecated)",
+      "doc_type": "metric_definition",
+      "status": "deprecated",
+      "content": "DEPRECATED 2023 GUIDE: Net Revenue was previously approximated as SUM(gross_amount_usd) minus a flat 5 percent reserve without subtracting individual discounts or refunds. Do not use for 2026 financial reporting."
+    },
+    {
+      "doc_id": "term:active_enterprise_customer",
+      "title": "Active Enterprise Customer Definition",
+      "doc_type": "business_term",
+      "status": "authoritative",
+      "content": "An Active Enterprise Customer is defined in the customers table as segment = 'enterprise' AND status = 'active'. Trial, churned, and growth segment accounts are excluded from enterprise KPIs."
+    },
+    {
+      "doc_id": "doc:schema_lineage_orders",
+      "title": "Data Warehouse Lineage: Orders & Customers",
+      "doc_type": "lineage",
+      "status": "authoritative",
+      "content": "The orders table (columns: order_id, customer_id, quarter, gross_amount_usd, discount_usd, refund_usd, status) is sourced from BillingDB and joins to customers (columns: customer_id, company_name, segment, region, status, mrr_usd) on customer_id. Both tables feed the Executive Revenue Dashboard."
+    }
+  ],
+  "customers": [
+    {"customer_id": "C001", "company_name": "Acme Corp", "segment": "enterprise", "region": "us-east", "status": "active", "mrr_usd": 25000},
+    {"customer_id": "C002", "company_name": "Globex Industries", "segment": "enterprise", "region": "us-east", "status": "active", "mrr_usd": 40000},
+    {"customer_id": "C003", "company_name": "Initech Systems", "segment": "enterprise", "region": "us-west", "status": "active", "mrr_usd": 30000},
+    {"customer_id": "C004", "company_name": "Umbrella Health", "segment": "enterprise", "region": "eu-west", "status": "churned", "mrr_usd": 0},
+    {"customer_id": "C005", "company_name": "Soylent Foods", "segment": "enterprise", "region": "eu-west", "status": "active", "mrr_usd": 35000},
+    {"customer_id": "C006", "company_name": "StartupLabs", "segment": "growth", "region": "us-east", "status": "active", "mrr_usd": 4500},
+    {"customer_id": "C007", "company_name": "CloudNine Retail", "segment": "growth", "region": "us-west", "status": "active", "mrr_usd": 6000},
+    {"customer_id": "C008", "company_name": "Stark Logistics", "segment": "enterprise", "region": "us-east", "status": "trial", "mrr_usd": 0}
+  ],
+  "orders": [
+    {"order_id": "O101", "customer_id": "C001", "quarter": "2026-Q3", "gross_amount_usd": 100000, "discount_usd": 10000, "refund_usd": 5000, "status": "completed"},
+    {"order_id": "O102", "customer_id": "C002", "quarter": "2026-Q3", "gross_amount_usd": 150000, "discount_usd": 15000, "refund_usd": 0, "status": "completed"},
+    {"order_id": "O103", "customer_id": "C003", "quarter": "2026-Q3", "gross_amount_usd": 90000, "discount_usd": 5000, "refund_usd": 10000, "status": "completed"},
+    {"order_id": "O104", "customer_id": "C004", "quarter": "2026-Q3", "gross_amount_usd": 60000, "discount_usd": 0, "refund_usd": 60000, "status": "completed"},
+    {"order_id": "O105", "customer_id": "C005", "quarter": "2026-Q3", "gross_amount_usd": 120000, "discount_usd": 10000, "refund_usd": 0, "status": "completed"},
+    {"order_id": "O106", "customer_id": "C006", "quarter": "2026-Q3", "gross_amount_usd": 20000, "discount_usd": 2000, "refund_usd": 0, "status": "completed"},
+    {"order_id": "O107", "customer_id": "C001", "quarter": "2026-Q3", "gross_amount_usd": 50000, "discount_usd": 0, "refund_usd": 0, "status": "cancelled"},
+    {"order_id": "O108", "customer_id": "C002", "quarter": "2026-Q2", "gross_amount_usd": 140000, "discount_usd": 10000, "refund_usd": 0, "status": "completed"}
+  ],
+  "eval_queries": [
+    {
+      "id": "Q01",
+      "bucket": "unstructured_fact",
+      "query": "What is the refund window for enterprise annual contracts and who approves exceptions?",
+      "expected_sources": ["policy:refund_policy"],
+      "expected_keywords": ["30", "VP of Finance"],
+      "expected_numeric": null
+    },
+    {
+      "id": "Q02",
+      "bucket": "unstructured_fact",
+      "query": "What is the Severity-1 response SLA for enterprise customers?",
+      "expected_sources": ["policy:support_sla"],
+      "expected_keywords": ["15-minute", "15"],
+      "expected_numeric": null
+    },
+    {
+      "id": "Q03",
+      "bucket": "unstructured_fact",
+      "query": "How long are transactional order records retained and how fast is deleted PII purged?",
+      "expected_sources": ["policy:data_retention"],
+      "expected_keywords": ["7 years", "30 days"],
+      "expected_numeric": null
+    },
+    {
+      "id": "Q04",
+      "bucket": "unstructured_fact",
+      "query": "What steps must be completed during the first 14 days of enterprise onboarding?",
+      "expected_sources": ["policy:onboarding_checklist"],
+      "expected_keywords": ["SAML", "PrivateLink", "IAM"],
+      "expected_numeric": null
+    },
+    {
+      "id": "Q05",
+      "bucket": "semantic_lineage",
+      "query": "What is the authoritative 2026 formula for Net Revenue and which table columns feed it?",
+      "expected_sources": ["metric:net_revenue_v2", "table:orders"],
+      "expected_keywords": ["gross_amount_usd", "discount_usd", "refund_usd", "completed"],
+      "expected_numeric": null
+    },
+    {
+      "id": "Q06",
+      "bucket": "semantic_lineage",
+      "query": "How is an Active Enterprise Customer defined in the database schema?",
+      "expected_sources": ["term:active_enterprise_customer", "table:customers"],
+      "expected_keywords": ["enterprise", "active"],
+      "expected_numeric": null
+    },
+    {
+      "id": "Q07",
+      "bucket": "semantic_lineage",
+      "query": "Which tables join together to analyze enterprise customer revenue and on what key?",
+      "expected_sources": ["table:orders", "table:customers"],
+      "expected_keywords": ["customer_id", "orders", "customers"],
+      "expected_numeric": null
+    },
+    {
+      "id": "Q08",
+      "bucket": "semantic_lineage",
+      "query": "Which policy governs refunds that reduce Net Revenue?",
+      "expected_sources": ["policy:refund_policy", "metric:net_revenue_v2"],
+      "expected_keywords": ["refund_usd", "30"],
+      "expected_numeric": null
+    },
+    {
+      "id": "Q09",
+      "bucket": "cross_system_analytical",
+      "query": "What was 2026-Q3 Net Revenue for Active Enterprise Customers in us-east?",
+      "expected_sources": ["metric:net_revenue_v2", "term:active_enterprise_customer", "table:orders", "table:customers"],
+      "expected_keywords": ["220000"],
+      "expected_numeric": 220000,
+      "sql": "SELECT SUM(o.gross_amount_usd - o.discount_usd - o.refund_usd) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.quarter = '2026-Q3' AND o.status = 'completed' AND c.segment = 'enterprise' AND c.status = 'active' AND c.region = 'us-east';"
+    },
+    {
+      "id": "Q10",
+      "bucket": "cross_system_analytical",
+      "query": "What was total 2026-Q3 Net Revenue across all Active Enterprise Customers globally?",
+      "expected_sources": ["metric:net_revenue_v2", "term:active_enterprise_customer", "table:orders", "table:customers"],
+      "expected_keywords": ["405000"],
+      "expected_numeric": 405000,
+      "sql": "SELECT SUM(o.gross_amount_usd - o.discount_usd - o.refund_usd) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.quarter = '2026-Q3' AND o.status = 'completed' AND c.segment = 'enterprise' AND c.status = 'active';"
+    },
+    {
+      "id": "Q11",
+      "bucket": "cross_system_analytical",
+      "query": "How many Active Enterprise Customers do we have in total?",
+      "expected_sources": ["term:active_enterprise_customer", "table:customers"],
+      "expected_keywords": ["4"],
+      "expected_numeric": 4,
+      "sql": "SELECT COUNT(*) FROM customers WHERE segment = 'enterprise' AND status = 'active';"
+    },
+    {
+      "id": "Q12",
+      "bucket": "cross_system_analytical",
+      "query": "What was total refunded amount in 2026-Q3 for completed orders?",
+      "expected_sources": ["policy:refund_policy", "table:orders"],
+      "expected_keywords": ["75000"],
+      "expected_numeric": 75000,
+      "sql": "SELECT SUM(refund_usd) FROM orders WHERE quarter = '2026-Q3' AND status = 'completed';"
+    }
+  ]
+}
